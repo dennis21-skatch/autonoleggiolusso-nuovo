@@ -1,0 +1,81 @@
+﻿<Window x:Class="Lecis_AUTONOLEGGIOLUSSO.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AUTONOLEGGIO LUXURY - Lecis" Height="850" Width="1000"
+        Background="#1a1a1a">
+    <Grid>
+        <StackPanel x:Name="stackIniziale" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="AUTONOLEGGIO LUXURY" 
+                       FontSize="40" FontWeight="Bold" Foreground="#FFD700" 
+                       HorizontalAlignment="Center" Margin="0,0,0,30"/>
+            <Button x:Name="btnAvvia" 
+                    Content="AVVIA AUTONOLEGGIO LUXURY" 
+                    FontSize="24" FontWeight="Bold" Padding="30,15"
+                    Background="Black" Foreground="#FFD700" 
+                    BorderBrush="#FFD700" BorderThickness="3"
+                    Click="btnAvvia_Click"/>
+        </StackPanel>
+
+        <Grid x:Name="gridCatalogo" Visibility="Collapsed" Background="#121212">
+            <StackPanel Margin="20">
+                <DockPanel LastChildFill="False" Margin="0,0,0,20">
+                    <TextBlock Text="SCEGLI LA TUA SUPERCAR" FontSize="32" FontWeight="Bold" Foreground="#FFD700" VerticalAlignment="Center"/>
+                    <Button Content="VEDI ARCHIVIO PRENOTAZIONI" Click="btnApriArchivio_Click" DockPanel.Dock="Right" 
+                            Background="#333" Foreground="Gold" Padding="10,5" FontWeight="Bold"/>
+                </DockPanel>
+
+                <ListBox x:Name="lbAuto" 
+                         ItemsSource="{Binding Catalogo}" 
+                         Background="#1A1A1A" BorderBrush="#FFD700" BorderThickness="2"
+                         Height="400" Width="850" HorizontalAlignment="Center"
+                         SelectionChanged="lbAuto_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#333" BorderThickness="0,0,0,1" Padding="15" Width="800">
+                                <StackPanel Orientation="Horizontal">
+                                    <Image Source="{Binding ImmaginePath}" Width="200" Height="120" Stretch="Uniform" Margin="0,0,30,0"/>
+                                    <StackPanel VerticalAlignment="Center" Width="350">
+                                        <TextBlock Text="{Binding Marca}" FontWeight="Bold" Foreground="#FFD700" FontSize="22"/>
+                                        <TextBlock Text="{Binding Modello}" FontSize="18" Foreground="White"/>
+                                        <TextBlock Text="{Binding Cavalli, StringFormat='{}{0} CV'}" Foreground="#888" FontSize="14"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding PrezzoGiornaliero, StringFormat={}{0:C}}" 
+                                               VerticalAlignment="Center" FontSize="22" FontWeight="Bold" 
+                                               Foreground="#2ecc71" Width="150" TextAlignment="Right"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel x:Name="panelPrenotazione" Visibility="Collapsed" Margin="0,30,0,0" HorizontalAlignment="Center">
+                    <TextBlock Text="DETTAGLI NOLEGGIO" FontSize="22" FontWeight="Bold" Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <StackPanel Margin="15,0">
+                            <TextBlock Text="Data Inizio:" Foreground="White" Margin="0,0,0,5"/>
+                            <DatePicker x:Name="dtInizio" Width="150"/>
+                        </StackPanel>
+                        <StackPanel Margin="15,0">
+                            <TextBlock Text="Data Fine:" Foreground="White" Margin="0,0,0,5"/>
+                            <DatePicker x:Name="dtFine" Width="150"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button x:Name="btnConferma" Content="CONFERMA PRENOTAZIONE" 
+                            Click="btnConferma_Click" 
+                            Margin="0,20,0,0" Padding="40,10"
+                            Background="#FFD700" Foreground="Black" FontWeight="Bold" FontSize="18"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <Grid x:Name="gridArchivio" Visibility="Collapsed" Background="#CC000000">
+            <Border Background="#1a1a1a" BorderBrush="Gold" BorderThickness="2" Margin="50" CornerRadius="10">
+                <StackPanel Margin="20">
+                    <TextBlock Text="STORICO PRENOTAZIONI EFFETTUATE" FontSize="26" FontWeight="Bold" Foreground="Gold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <ListBox x:Name="lbArchivio" Height="450" Background="#222" Foreground="White" FontSize="16" BorderThickness="0"/>
+                    <Button Content="TORNA AL CATALOGO" Click="btnChiudiArchivio_Click" Margin="0,20,0,0" Padding="20,10" Background="Gold" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

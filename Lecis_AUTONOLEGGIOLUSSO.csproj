@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Images\Auto__Temp\**" />
+    <EmbeddedResource Remove="Images\Auto__Temp\**" />
+    <None Remove="Images\Auto__Temp\**" />
+    <Page Remove="Images\Auto__Temp\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Images\bugatti.png" />
+    <None Remove="Images\ferrari.png" />
+    <None Remove="Images\lamborghini.png" />
+    <None Remove="Images\mclaren.png" />
+    <None Remove="Images\porsche.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\bugatti.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ferrari.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\lamborghini.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\mclaren.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\porsche.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+</Project>
